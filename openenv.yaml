@@ -1,0 +1,88 @@
+name: clinicaltriage
+version: "1.0.0"
+description: >
+  Emergency medical triage environment where an LLM agent acts as an emergency
+  physician. Four escalating tasks based on the real-world START triage protocol:
+  single patient assessment, multi-patient prioritisation, resource allocation
+  under scarcity, and mass casualty incident command. Clinically grounded with
+  a 3-layer hybrid grading system.
+
+author: Eashan Gupta
+license: MIT
+
+environment:
+  module: server.environment
+  class: ClinicalTriageEnvironment
+
+tasks:
+  - id: 1
+    name: single_patient_triage
+    difficulty: easy
+    description: Triage one patient using START protocol
+    score_range: [0.0, 1.0]
+
+  - id: 2
+    name: multi_patient_priority
+    difficulty: medium
+    description: Triage 4 patients and rank treatment priority
+    score_range: [0.0, 1.0]
+
+  - id: 3
+    name: resource_allocation
+    difficulty: hard
+    description: Triage 6 patients with critically limited hospital resources
+    score_range: [0.0, 1.0]
+
+  - id: 4
+    name: mass_casualty_event
+    difficulty: expert
+    description: Command a 12-patient mass casualty incident
+    score_range: [0.0, 1.0]
+
+action_space:
+  type: TriageAction
+  fields:
+    task_id: int
+    triage_decisions: dict
+    treatment_priority: list
+    resource_allocation: dict
+    clinical_reasoning: str
+    estimated_outcomes: dict
+
+observation_space:
+  type: TriageObservation
+  fields:
+    task_id: int
+    task_description: str
+    patients: list
+    available_resources: dict
+    time_pressure: str
+    reward: float
+    done: bool
+    feedback: str
+    correct_decisions: dict
+
+grading:
+  layers:
+    - name: rule_based
+      description: START protocol correctness with severity-weighted penalties
+    - name: clinical_scorer
+      description: Kendall tau priority ordering + resource allocation F1
+    - name: llm_judge
+      description: Llama 3.3 70B clinical reasoning quality assessment
+
+inference:
+  script: inference.py
+  model: meta-llama/Llama-3.3-70B-Instruct
+  max_runtime_minutes: 15
+  required_env_vars:
+    - API_BASE_URL
+    - MODEL_NAME
+    - HF_TOKEN
+    - SPACE_URL
+
+hardware:
+  min_vcpu: 1
+  min_memory_gb: 2
+  recommended_vcpu: 2
+  recommended_memory_gb: 4
