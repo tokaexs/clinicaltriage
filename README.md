@@ -1,4 +1,11 @@
-
+---
+title: ClinicalTriageEnv
+emoji: 🏥
+colorFrom: red
+colorTo: blue
+sdk: docker
+pinned: false
+---
 title: ClinicalTriageEnv
 
 emoji: 🏥
