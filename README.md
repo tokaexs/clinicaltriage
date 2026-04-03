@@ -1,3 +1,12 @@
+
+title: ClinicalTriageEnv
+
+emoji: 🏥
+colorFrom: red
+colorTo: blue
+sdk: docker
+pinned: false
+
 # 🏥 ClinicalTriageEnv
 
 > An emergency medical triage environment where an LLM agent acts as an emergency physician,
