@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clinicaltriage"
+version = "1.0.0"
+description = "Emergency medical triage environment for agentic RL"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.110.0",
+    "uvicorn>=0.29.0",
+    "openai>=1.30.0",
+    "pydantic>=2.0.0",
+]
+
+[project.scripts]
+server = "server.app:main"
