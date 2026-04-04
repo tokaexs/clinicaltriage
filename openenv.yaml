@@ -1,8 +1,6 @@
 spec_version: 1
 name: clinicaltriage
-version: "1.0.0"
-description: >
-  Emergency medical triage environment where an LLM agent acts as an
-  emergency physician. Four escalating tasks based on the real-world
-  START triage protocol: single patient, multi-patient, resource
-  allocation under scarcity, and mass casualty incident command.
+type: custom
+runtime: docker
+app: app:app
+port: 7860
